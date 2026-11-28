@@ -15,7 +15,7 @@ from pathlib import Path
 def transfer(file: Path, host: str, user: str, key: Path, known_hosts: Path, remote_dir: str) -> None:
     if not file.is_file() or file.stat().st_size == 0 or file.stat().st_size > 3_000_000:
         raise ValueError("local history batch missing or too large")
-    if not re.fullmatch(r"[A-Za-z0-9_.-]+\\.json", file.name):
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+[.]json", file.name):
         raise ValueError("history filename must contain safe characters and end in .json")
     if not key.is_file() or not known_hosts.is_file():
         raise ValueError("SSH identity and pinned known_hosts must already exist")
