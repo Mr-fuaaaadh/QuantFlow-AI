@@ -48,8 +48,8 @@ def test_two_closed_bars_and_atomic_duplicate_import(tmp_path):
     validated, digest = load_batch_file(p)
     engine = create_engine("sqlite+pysqlite:///:memory:")
     initialize_schema(engine)
-    assert import_batch(engine, validated, digest)["inserted"] == 2
-    assert import_batch(engine, validated, digest)["already_imported"]
+    assert import_batch(engine, validated, digest=digest)["inserted"] == 2
+    assert import_batch(engine, validated, digest=digest)["already_imported"]
     with Session(engine) as session:
         assert session.scalar(select(func.count()).select_from(StoredBar)) == 2
 
