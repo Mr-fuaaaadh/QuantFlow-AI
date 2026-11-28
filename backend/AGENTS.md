@@ -3,7 +3,7 @@
 This document supplements [root AGENTS.md](../AGENTS.md). If instructions conflict, use the **stricter safety constraint**.
 
 ## Scope
-Python FastAPI is a **research-only** service at the current Phase 0 stage. The only implemented endpoints are `GET /health` and `GET /api/v1/decision/example`; the latter must always return WAIT. Do not describe proposed APIs as existing. Never submit broker orders from Python.
+Python FastAPI is a **research-only** service. Implemented: `GET /health`, `GET /api/v1/decision/example` (always WAIT), and `GET /api/v1/market/snapshot` (local private file read; HTTP 503 on invalid/stale data). Phase 1 also includes operator-run read-only historical batch import via SQLAlchemy and Windows demo export helpers. No authenticated history API, continuous transport, deployed models, broker order submission or executed trade logic exists. Do not describe proposed APIs as existing. **Snapshot endpoint is currently unauthenticated; bind to localhost only.** Never submit broker orders from Python.
 
 ## Engineering rules
 - Python 3.11+, typed function interfaces and Pydantic v2 validation. Keep the packages minimal until the corresponding feature is approved.
