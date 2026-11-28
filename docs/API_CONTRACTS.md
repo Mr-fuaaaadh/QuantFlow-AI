@@ -1,45 +1,52 @@
-# API Contracts and Data Schemas
+# QuantFlow AI — API Contracts and Data Schemas
 
-## Contract status
-**Implemented in Phase 0**
-- `GET /health` → `{"status":"ok","execution":"disabled"}`.
-- `GET /api/v1/decision/example` → validated, advisory WAIT result with `execution_allowed=false` and `risk_approved=false`.
+> **Verified repository code status (2026-11-28):** These are the routes in `backend/app/main.py`. There are no deployed, broker-tested, authenticated trading services.
 
-**Not implemented / proposed**
-- MT5 market snapshot ingestion, calendar, fundamental and news endpoints, trade planner, position/portfolio views, trained model inference, agents and dashboard. Do not claim connectivity or realtime data.
+## Actual current read-only routes
 
-## Existing decision schema
-`TradingDecision` in `backend/app/schemas.py`:
-- `symbol`: nonempty string.
-- `decision`: enum BUY / SELL / WAIT / HOLD / EXIT; Phase 0 rejects BUY and SELL.
-- `reasoning`: nonempty string.
-- `data_timestamp`, `expires_at`: optional datetime.
-- `entry_price`, `stop_loss`, `take_profit`: optional positive floats.
-- `execution_allowed`, `risk_approved`: always false; schema rejects true.
+| Route | Response | Failure / safety behavior |
+|---|---|---|
+| `GET /health` | `{"status":"ok","execution":"disabled"}` | Process health, not broker health |
+| `GET /api/v1/decision/example` | `TradingDecision` with `decision: WAIT`, `execution_allowed: false`, `risk_approved: false` | Pydantic rejects BUY/SELL and execution approval in Phase 0 contract |
+| `GET /api/v1/market/snapshot?symbol=XAUUSD` | `MarketSnapshot` read from local private JSONL export | Returns HTTP 503 if missing/stale/wrong symbol/malformed; HTTP 422 on invalid query input |
 
-This is a foundation contract, not a full production signal protocol. Future proposal: use Decimal/tick-based conversions and strict UTC-aware timestamps to avoid financial rounding issues.
+**Security:** Snapshot endpoint is currently **unauthenticated**. Bind the backend to `127.0.0.1` only. Do not publish it through any existing reverse proxy.
 
-## Future event envelope proposal
+## Implemented data contracts
+
+**`TradingDecision`** in `backend/app/schemas.py`: nonempty symbol and reasoning, WAIT/HOLD/EXIT supported; BUY/SELL prohibited. Optional entry/stop/take-profit are descriptive only; `execution_allowed` and `risk_approved` must be false.
+
+**`MarketSnapshot`** in `backend/app/market_data.py`: schema version `1.0`, source `mt5-demo`, broker symbol, UTC observation and collection timestamps, bid/ask, digits, point, spread, tick size and volume constraints. Validated by `read_latest_snapshot`, which rejects data older than 30 seconds and malformed exports.
+
+**`Bar`, `Tick`, `HistoryBatch`** in `backend/app/history_models.py`: UTC OHLC/tick records, positive finite quotes, strict ascending timestamps, no duplicate row keys, bounded record counts, latest export timestamp and closed-bar flag. Historical batch import is an **operator-run file-to-database CLI**, not an HTTP endpoint.
+
+**SQL history store** in `backend/app/history_store.py`: explicit `mt5_history_imports`, `mt5_history_bars`, `mt5_history_ticks`. Duplicate batches or overlapping rows are skipped. Existing tick key `symbol + millisecond` may discard distinct same-millisecond quotes, and broker provenance is not stored as a uniqueness dimension. Keep brokers isolated.
+
+## Proposed, NOT implemented API families
+
+- Authenticated historical candles/ticks and instrument metadata query.
+- Point-in-time economic releases, expectations and policy snapshots.
+- Deterministic technical structure, regime and risk explanations.
+- Versioned model evaluations and source-grounded research reports.
+- Read-only dashboard endpoints, strategy experiments and audit views.
+- Secure continuous synchronization and ingestion protocol.
+
+No order execution endpoint, live broker controller or real-money automation is approved.
+
+## Proposed future evidence envelope (not an existing schema)
+
 ```json
 {
-  "schema_version": "1.0",
-  "event_id": "example-only",
-  "source": "demo-data",
-  "symbol": "XAUUSD",
+  "schema_version": "future",
+  "source_id": "provider-id",
+  "event_id": "unique-source-event",
   "event_time_utc": "2026-11-28T10:00:00Z",
-  "ingested_at_utc": "2026-11-28T10:00:01Z",
-  "available_as_of_utc": "2026-11-28T10:00:01Z",
+  "published_at_utc": "2026-11-28T10:00:01Z",
+  "ingested_at_utc": "2026-11-28T10:00:02Z",
+  "available_as_of_utc": "2026-11-28T10:00:02Z",
   "quality_flags": [],
   "payload": {}
 }
 ```
-All example values are fictitious. Require source ID, provider rights, quality flags, immutable snapshot/reference ID, version and ingestion trace in actual implementation.
 
-## Future decision proposal
-A complete advisory decision adds `decision_id`, `evidence[]`, `opposing_evidence[]`, `signal_expiry`, `market_regime`, `news_risk`, `model_version`, `policy_version`, `proposed_sl_anchor`, `proposed_targets[]`, `risk_veto_reasons[]`, and `simulation_only=true`. No raw model text becomes an order instruction.
-
-## Temporal guarantees
-All inputs must include UTC event/publication/ingestion times; economic release vintage matters. An as-of query cannot return future values. Reject stale snapshots, unknown broker symbol metadata, inconsistent currency conversions and unsupported payload versions.
-
-## Security boundaries
-Backend may offer advisory evidence but cannot authorize broker execution. Any future order interface requires a separate approved design, authenticated local bridge, replay protection, idempotency, risk guardian and demo restriction. See [ENGINEERING_TESTING_PLAN](ENGINEERING_TESTING_PLAN.md).
+Actual future contracts must enforce as-of joins, source lineage, schema version, immutable raw digests, input freshness, and licensing rights. AI output must not directly become an MT5 action. See [Complete Architecture Blueprint](ARCHITECTURE_BLUEPRINT.md), [Data Governance](DATA_GOVERNANCE.md), [Model Governance](MODEL_GOVERNANCE.md).
