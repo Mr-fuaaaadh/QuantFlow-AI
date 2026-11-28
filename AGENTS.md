@@ -25,7 +25,7 @@ Build an evidence-driven Forex research and MT5 **demo-only** execution system. 
 - Prefer deterministic baseline strategies before introducing ML, NLP or multi-agent systems.
 
 ## Current milestone
-Phase 0 repository foundation only. All trading execution disabled.
+Phase 0 and Phase 1 read-only snapshot + historical export/import code are merged. Windows MT5 demo integration, automated transport, PostgreSQL deployment, model inference, dashboard, and any trading execution remain unverified or unimplemented. All trading execution disabled. See [Complete Architecture Blueprint](docs/ARCHITECTURE_BLUEPRINT.md) and [README Audit](docs/README_AUDIT.md).
 
 ## Agent handbook and authoritative references
 - All changes must respect **this root policy**, followed by relevant nested instructions: [backend/AGENTS.md](backend/AGENTS.md), [mt5/AGENTS.md](mt5/AGENTS.md), [docs/AGENTS.md](docs/AGENTS.md).
