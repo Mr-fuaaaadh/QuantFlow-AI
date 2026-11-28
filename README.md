@@ -72,3 +72,11 @@ Read [Documentation Index](docs/DOCUMENTATION_INDEX.md) for the complete documen
 Operational references: [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Development Guide](docs/DEVELOPMENT_GUIDE.md) · [API Contracts](docs/API_CONTRACTS.md) · [Testing Guide](docs/TESTING_GUIDE.md) · [Data Governance](docs/DATA_GOVERNANCE.md) · [Model Governance](docs/MODEL_GOVERNANCE.md) · [Runbook](docs/RUNBOOK.md) · [Deployment Plan](docs/DEPLOYMENT_PLAN.md) · [Architecture Decisions](docs/DECISIONS.md) · [Glossary](docs/GLOSSARY.md) · [Changelog](CHANGELOG.md).
 
 **All new handbook material documents standards and proposed future modules, not actual trading system capabilities.**
+
+## Phase 1 historical data (proposed incremental integration)
+
+Phase 1 now includes read-only Windows MT5 historical candle/tick sample export,
+strict data contracts, a manual private file transfer helper, and an explicit
+SQLAlchemy database import CLI. See [Phase 1 Historical Storage](docs/PHASE_1_HISTORICAL_STORAGE.md).
+**This is not a continuous feed, complete broker-tested integration or execution system.**
+Any PostgreSQL setup and Windows–Ubuntu operation require separate verification.
