@@ -1,19 +1,18 @@
-# QuantFlow AI Architecture (Planned)
+# QuantFlow AI — System Architecture
 
-## System boundary
-1. MetaTrader 5 demo terminal: market quotes, symbol metadata, charts and future broker-side protection.
-2. Read-only Python API: market-data normalization and testable analytical findings.
-3. Fundamental intelligence: official economic releases, central-bank events, point-in-time surprises.
-4. Technical / quantitative research: structure, regimes, liquidity proxies, independent baseline models.
-5. News/NLP and multi-agent analysis: separate optional later phases; not required for execution or stop protection.
-6. Independent deterministic risk guardian: mandatory stop, bounded exposure, expiry checks and position reconciliation.
-7. Historical replay / walk-forward / demo forward validation before considering any implementation changes to execution.
+**Current system status (2026-11-28):** Phase 0 foundation and Phase 1 read-only quote and historical import **code** are merged. No Windows MT5-to-Ubuntu end-to-end connection, AI inference, private dashboard or trading execution has been verified or enabled.
 
-## Decision boundary
-- Models provide evidence and advisory views, not unreviewed broker order requests.
-- All timestamps must be UTC, timezone-aware. Decisions expire; stale => WAIT.
-- Each claim is associated with source, observed timestamp and ingestion timestamp where relevant.
-- The independent MT5 layer enforces protections even when the backend is unavailable.
+For the complete system architecture with visual Mermaid diagrams, trust zones, data contracts, database design, proposed modules, risk boundaries, personal Ubuntu/RTX 3060 topology and phased validation gates, open:
 
-## First deliverable
-Phase 0 proves project packaging, read-only FastAPI endpoint, schema-level rejection of actionable BUY/SELL and a non-trading MQL5 scaffold. No execution or LLM capability is implemented.
+## [Complete Architecture Blueprint](ARCHITECTURE_BLUEPRINT.md)
+
+### Key safety boundaries
+
+- MT5 DEMO and Windows-only exporter collect read-only broker evidence; Python does not place orders.
+- Manual private SCP and isolated SQL database import exist as code, not as verified continuous transport.
+- The FastAPI example returns **WAIT** and cannot approve execution; the market snapshot endpoint is unauthenticated and must stay localhost-only.
+- HMM, LightGBM, XGBoost, FinBERT, Qwen, Next.js dashboard, macro research, risk guardian and any execution layer are **proposed** and not implemented.
+- Future independent deterministic risk control must veto unsafe proposals; no model or LLM can bypass it.
+- No live money, automatic deployment or changes to other server projects.
+
+See also the [README](../README.md), [Project Master Specification](PROJECT_MASTER_SPECIFICATION.md), [Phase 1 Historical Storage](PHASE_1_HISTORICAL_STORAGE.md), [Roadmap](ROADMAP.md) and [Deployment Plan](DEPLOYMENT_PLAN.md).

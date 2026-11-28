@@ -1,35 +1,50 @@
-# QuantFlow AI — Documentation Index
+# QuantFlow AI — Complete Documentation Index
 
-**Read order for developers and AI coding agents**
+> **Status:** Phase 0 and Phase 1 read-only data increments are merged as repository code; the system is not deployed, broker-tested end-to-end or trading-enabled. **Read the [README](../README.md) for the visual overview and implementation status.**
 
-1. [Project Master Specification](PROJECT_MASTER_SPECIFICATION.md) — scope, behavior and limitations.
-2. [Product Requirements](PRODUCT_REQUIREMENTS.md) — testable product features.
-3. [Advanced Intelligence Features](ADVANCED_INTELLIGENCE_FEATURES.md) — Market Memory, Expectations, Scenario Simulator, Strategy Lab, explainability and dashboard.
-4. [Architecture](ARCHITECTURE.md) and [Engineering Testing Plan](ENGINEERING_TESTING_PLAN.md) — system boundaries and target design.
-5. [Data, Fundamentals & News](DATA_FUNDAMENTALS_NEWS.md) — point-in-time economic feeds and licensing.
-6. [Technical Strategy & Risk](TECHNICAL_STRATEGY_RISK.md) — closed-bar structure, adaptive SL/TP and independent veto.
-7. [Roadmap](ROADMAP.md) — phase gates and release sequence.
+## Start here
 
-**Implementation and operations handbooks**
+| Recommended order | Document | Focus |
+|---|---|---|
+| 1 | **[Visual README](../README.md)** | Intro, diagrams, actual code status, quickstart, repository tree |
+| 2 | **[Complete Architecture Blueprint](ARCHITECTURE_BLUEPRINT.md)** | Full system topology, trust zones, source contracts, storage model, proposed AI and risk |
+| 3 | [README / Documentation Audit](README_AUDIT.md) | Gaps fixed, known gaps and next review |
+| 4 | [Project Master Specification](PROJECT_MASTER_SPECIFICATION.md) | Product vision, instruments and trading research principles |
+| 5 | [Product Requirements](PRODUCT_REQUIREMENTS.md) | Functionality, nonfunctional requirements and acceptance criteria |
+| 6 | [Roadmap](ROADMAP.md) | Phase gates, dependencies and priorities |
 
-- [Development Guide](DEVELOPMENT_GUIDE.md) — local setup, branching and reproducibility.
-- [API Contracts](API_CONTRACTS.md) — actual Phase 0 vs future proposed APIs.
-- [Testing Guide](TESTING_GUIDE.md) — unit, broker compilation, replay, regression and safety tests.
-- [Data Governance](DATA_GOVERNANCE.md) — feed access, lineage, revisions and provider rights.
-- [Model Governance](MODEL_GOVERNANCE.md) — offline model approval, validation and rollback.
-- [Runbook](RUNBOOK.md) — safe read-only startup, symptoms and incident response.
-- [Deployment Plan](DEPLOYMENT_PLAN.md) — explicitly *future* isolated services, never auto-deploy.
-- [Architecture Decision Records](DECISIONS.md) — durable decisions and open questions.
-- [Glossary](GLOSSARY.md) — FX and implementation terms.
-- [Changelog](../CHANGELOG.md) — documentation and feature history.
+## Feature specifications
 
-**Agent/tool-specific instructions**
+- [Advanced Intelligence Features](ADVANCED_INTELLIGENCE_FEATURES.md) — Historical Market Memory, Economic Expectations, Strategy Laboratory, multi-scenario simulation, explainability, dashboard, independent guard, controlled learning.
+- [Data, Fundamentals & News](DATA_FUNDAMENTALS_NEWS.md) — central banks, macro vintages, calendars, licensed sources.
+- [Technical, Strategy & Risk](TECHNICAL_STRATEGY_RISK.md) — SMC/ICT proxies, regime observations, hypothetical dynamic SL/TP, risk.
+- [Engineering & Testing Plan](ENGINEERING_TESTING_PLAN.md) — architecture, tests, nonfunctional requirements.
 
-- [Root AGENTS.md](../AGENTS.md) — general policy.
-- [Backend AGENTS.md](../backend/AGENTS.md) — Python research boundary.
-- [MT5 AGENTS.md](../mt5/AGENTS.md) — MQL5 execution and compilation boundaries.
-- [Docs AGENTS.md](AGENTS.md) — consistent documentation labels.
-- [Contributing](../CONTRIBUTING.md) and [Security](../SECURITY.md) — team and security policy.
-- [Pull Request Template](../.github/PULL_REQUEST_TEMPLATE.md) — change-review requirements.
+## Phase 1 implementation and API
 
-**Priority of instructions:** legal and safety constraints > root AGENTS.md > applicable nested AGENTS.md > documentation references. Proposed specifications are not evidence of implemented capability.
+- [Phase 1 Quote Snapshot](PHASE_1_MARKET_DATA.md) — Windows DEMO quote exporter and local latest-snapshot API.
+- [Phase 1 Historical Storage](PHASE_1_HISTORICAL_STORAGE.md) — bounded bars/ticks, manual private SCP, isolated SQL import, limitations.
+- [API Contracts](API_CONTRACTS.md) — real routes and schemas vs future proposals.
+- [Architecture](ARCHITECTURE.md) — concise entry point / blueprint link.
+
+## Engineering, security and operations
+
+- [Development Guide](DEVELOPMENT_GUIDE.md) — local work and feature branches.
+- [Testing Guide](TESTING_GUIDE.md) — tests and real broker validation requirements.
+- [Data Governance](DATA_GOVERNANCE.md) — source lineage, revisions and rights.
+- [Model Governance](MODEL_GOVERNANCE.md) — AI model and agent approvals; no approved models yet.
+- [Runbook](RUNBOOK.md) — safe troubleshooting and recovery.
+- [Deployment Plan](DEPLOYMENT_PLAN.md) — future isolated Ubuntu research deployment, **not authorization to deploy**.
+- [Architecture Decisions](DECISIONS.md) — project boundaries and trade-offs.
+- [Glossary](GLOSSARY.md) — trading/engineering terms.
+- [Changelog](../CHANGELOG.md) — release notes.
+
+## Rules for contributors and coding agents
+
+- [Root AGENTS.md](../AGENTS.md) — universal safety constraints.
+- [Backend AGENTS.md](../backend/AGENTS.md) — Python and data boundary.
+- [MT5 AGENTS.md](../mt5/AGENTS.md) — MQL5 demo-only execution restrictions.
+- [Docs AGENTS.md](AGENTS.md) — documentation consistency.
+- [Contributing](../CONTRIBUTING.md) · [Security Policy](../SECURITY.md) · [PR Template](../.github/PULL_REQUEST_TEMPLATE.md).
+
+**Instruction precedence:** legal and safety requirements > root AGENTS.md > applicable nested AGENTS.md > other references. A proposed architecture diagram never proves a feature exists. Code, CI, Windows MT5 integration and personal server deployment must be independently validated.
