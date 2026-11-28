@@ -11,8 +11,13 @@
 </div>
 
 <p align="center">
-  <img src="docs/assets/readme-hero.svg" alt="QuantFlow AI read-only research architecture overview: MT5 demo, validation, Python backend and future intelligence modules" width="100%">
+  <img src="docs/assets/quantflow-trading-ai-hero.svg" alt="QuantFlow AI — stylized Forex and Gold candlestick market research, AI neural network and MT5 demo research branding" width="100%">
 </p>
+
+*Original project artwork. Illustrative charts are not live market data, recommendations or verified performance.*
+
+
+
 
 ---
 
@@ -46,9 +51,6 @@ OTC FX does **not** expose a single consolidated institutional order book. Do no
 
 ## System architecture — visual overview
 
-<p align="center">
-  <img src="docs/assets/architecture-overview.svg" alt="QuantFlow AI system architecture: demo MT5 and manual private transport feeding read-only validated data, with proposed research and dashboard modules distinguished" width="100%">
-</p>
 
 
 ```mermaid
@@ -238,9 +240,6 @@ The flow above is a **future design**, not an implemented signal pipeline. Dynam
 
 ## Research roadmap
 
-<p align="center">
-  <img src="docs/assets/roadmap-status.svg" alt="QuantFlow AI roadmap: Phase 0 and two Phase 1 code increments merged; continuous sync, research engines and model validation planned" width="100%">
-</p>
 
 
 ```mermaid
