@@ -10,6 +10,10 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/assets/readme-hero.svg" alt="QuantFlow AI read-only research architecture overview: MT5 demo, validation, Python backend and future intelligence modules" width="100%">
+</p>
+
 ---
 
 > [!IMPORTANT]
@@ -41,6 +45,11 @@ QuantFlow AI is designed to answer five research questions:
 OTC FX does **not** expose a single consolidated institutional order book. Do not interpret broker ticks or volume as verified bank activity. No strategy or profitability claims are made.
 
 ## System architecture — visual overview
+
+<p align="center">
+  <img src="docs/assets/architecture-overview.svg" alt="QuantFlow AI system architecture: demo MT5 and manual private transport feeding read-only validated data, with proposed research and dashboard modules distinguished" width="100%">
+</p>
+
 
 ```mermaid
 flowchart TB
@@ -228,6 +237,11 @@ flowchart LR
 The flow above is a **future design**, not an implemented signal pipeline. Dynamic SL would be derived from technical invalidation, volatility, spread and broker stop constraints; TP from reachable structural/liquidity targets. No fixed-pip or mandated fixed risk/reward policy. Exact lot sizing needs broker tick value, quote currency and account risk data. Independent risk checks would never be delegated to an LLM.
 
 ## Research roadmap
+
+<p align="center">
+  <img src="docs/assets/roadmap-status.svg" alt="QuantFlow AI roadmap: Phase 0 and two Phase 1 code increments merged; continuous sync, research engines and model validation planned" width="100%">
+</p>
+
 
 ```mermaid
 flowchart LR
