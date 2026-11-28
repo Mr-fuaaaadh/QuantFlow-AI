@@ -12,6 +12,22 @@ An evidence-driven, **demo-only** MetaTrader 5 Forex research and adaptive tradi
 - Independent risk controls that reject stale data, missing stops, unsafe exposure, and contradictory signals.
 - MetaTrader 5 remains the demo execution and position-protection platform.
 
+## Complete project documentation
+
+Start with the **[Master Project Specification](docs/PROJECT_MASTER_SPECIFICATION.md)** for the complete project vision, goals, modules, trading workflow, AI research, safety constraints and development gates.
+
+| Document | What it covers |
+|---|---|
+| [Project Master Specification](docs/PROJECT_MASTER_SPECIFICATION.md) | End-to-end scope, user workflows, all system modules, AI roadmap, trading principles |
+| [Product Requirements](docs/PRODUCT_REQUIREMENTS.md) | Detailed user features, nonfunctional requirements, acceptance criteria and exclusions |
+| [Data, Fundamentals & News](docs/DATA_FUNDAMENTALS_NEWS.md) | FX fundamentals, central banks, macro releases, news feeds, time-aware data licensing |
+| [Technical, Strategy & Risk](docs/TECHNICAL_STRATEGY_RISK.md) | SMC/ICT, liquidity, market structure, dynamic SL/TP, risk guardian, trade lifecycle |
+| [Engineering & Testing Plan](docs/ENGINEERING_TESTING_PLAN.md) | Architecture, APIs, DB, security, CI, QA, backtesting and project delivery |
+| [Architecture](docs/ARCHITECTURE.md) | Initial system architecture boundaries |
+| [Roadmap](docs/ROADMAP.md) | Milestones and exit conditions |
+
+**Documentation expresses proposed behavior; it is not proof of implementation or profitability.**
+
 ## Repository
 ```text
 mt5/Experts/QuantFlowResearchEA.mq5     # Read-only EA scaffold, cannot place trades
