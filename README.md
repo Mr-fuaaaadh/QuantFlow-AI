@@ -18,6 +18,7 @@ Start with the **[Master Project Specification](docs/PROJECT_MASTER_SPECIFICATIO
 
 | Document | What it covers |
 |---|---|
+| [Advanced Intelligence Features](docs/ADVANCED_INTELLIGENCE_FEATURES.md) | Historical Market Memory, Economic Expectations, Scenario Simulator, Strategy Laboratory, explainable decisions, AI Dashboard, layered safety, controlled learning |
 | [Project Master Specification](docs/PROJECT_MASTER_SPECIFICATION.md) | End-to-end scope, user workflows, all system modules, AI roadmap, trading principles |
 | [Product Requirements](docs/PRODUCT_REQUIREMENTS.md) | Detailed user features, nonfunctional requirements, acceptance criteria and exclusions |
 | [Data, Fundamentals & News](docs/DATA_FUNDAMENTALS_NEWS.md) | FX fundamentals, central banks, macro releases, news feeds, time-aware data licensing |

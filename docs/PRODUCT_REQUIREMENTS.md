@@ -81,3 +81,20 @@
 
 ## 7. Approval/change control
 Requirement changes must be documented with rationale, effect on existing contracts, compatibility risks and tests. Any widening of risk caps or change from demo-only is a separate high-risk request requiring deliberate approval and regulatory review.
+
+## 8. Additional research and product requirements
+
+The following requirements extend UX01–UX14; full behavior, data contracts, failure modes and acceptance details are in [Advanced Intelligence Features](ADVANCED_INTELLIGENCE_FEATURES.md).
+
+| ID | User-facing requirement | Acceptance summary | Planned priority |
+|---|---|---|---|
+| UX15 | Historical Market Memory | Show dated similar situations, sample size and differences; never retrieve future records during replay | P1 |
+| UX16 | Economic Expectations | Forecast/actual/revisions and surprise analysis, unknown on missing forecasts | P1 |
+| UX17 | Bullish/Bearish/Neutral Scenarios | Conditional triggers/invalidation, contradictory evidence and no fabricated probabilities | P2 |
+| UX18 | Strategy Laboratory | Reproducible cost-aware regime backtest with untouched test period | P1 |
+| UX19 | Explainable Decision Report | Observed/derived/inferred fields, source refs, rationale, dynamic SL/TP and veto | P1 |
+| UX20 | Market Intelligence Dashboard | Read-only overview, economic calendar, news, structure, risk and replay freshness | P2 |
+| UX21 | Layer Separation & Fail-Closed Risk | AI research never approves or directly sends broker orders | P0 |
+| UX22 | Controlled Learning | Journal and versioned offline retraining with human approval; no online risk escalation | P2 |
+
+**Cross-cutting acceptance:** each feature must expose stale/unknown states, publication and as-of UTC times, evidence provenance and reproducible audit IDs. No feature is complete until its tests and deployment evidence exist; documentation is not implementation.

@@ -205,3 +205,17 @@ Collect → check quality → freeze timestamped dataset → train baseline → 
 - Security/compliance concerns reviewed.
 - Observability and rollback are defined.
 - No unexplained performance claims or direct institutional-order assertions.
+
+## 13. Extended architecture for advanced intelligence features
+
+The new [Advanced Intelligence Features](ADVANCED_INTELLIGENCE_FEATURES.md) specification adds explicit subsystem boundaries:
+
+- `market_memory`: point-in-time comparable episodes, similarity retrieval, outcome labels separate from input states.
+- `economic_expectations`: release-vintage storage, forecast surprise, policy-path context, observed post-event reaction.
+- `scenarios`: evidence-bounded bullish, bearish and neutral conditional pathways; never broker controls.
+- `strategy_lab`: chronological test datasets, fee models, market regime splits, reproducible experiment registry.
+- `decision_explanations`: evidence IDs, observed/derived/inferred/unknown classifications, source timing and guardian vetoes.
+- `dashboard`: Next.js read-only research UI with stale/delayed/simulated labels; secured API and no order bypass.
+- `model_governance`: approved versions, offline retraining, drift monitoring and rollback capability.
+
+**Architecture invariant:** verifiable inputs/calculations → advisory quantitative/AI interpretation → independent deterministic risk checks and future demo-only MT5 execution. The first two layers cannot grant themselves execution permissions. Database tables and API payloads must carry as-of UTC, source/vintage IDs and policy/model versions. Implementation shall be added incrementally in separate PRs, with tests and proof of actual behavior rather than presumed functionality.

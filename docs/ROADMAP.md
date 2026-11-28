@@ -13,3 +13,20 @@
 | 8 | Research validation | Walk-forward, stress tests, transaction costs and prolonged demo-only operation |
 
 Maintain explicit human sign-off per PR. Never imply a simulated win rate guarantees future returns.
+
+## Expanded intelligence delivery plan (documentation update)
+
+These items refine—not replace—the existing phases. Full specifications: [Advanced Intelligence Features](ADVANCED_INTELLIGENCE_FEATURES.md).
+
+| Priority | Proposed work | Prerequisite | Exit condition |
+|---|---|---|---|
+| P0 | Three-layer architecture and evidence contracts | Phase 0 documentation | Independent fail-closed permissions defined and tested |
+| P1 | Economic Expectations Engine | Dated macro releases and revisions | Surprises correct for as-of time, unknown forecasts rejected |
+| P1 | Explainable Decision Reports | Reliable quote/macro/technical snapshot | Every observation and veto traceable to dated evidence |
+| P1 | Strategy Laboratory | Historical market data and deterministic rules | Repeatable out-of-sample results with all-in costs |
+| P1 | Historical Market Memory | Frozen labeled time-series research store | Similar cases exclude future information and show uncertainty |
+| P2 | Market Intelligence Dashboard | Stable read-only API and source metadata | UI clearly marks stale, simulated and delayed information |
+| P2 | Multi-Scenario Simulator | Transparent baselines and scenario rules | Three conditional paths with uncertainty; no execution link |
+| P2 | Controlled Learning | Reproducible experiments and journal | Offline versioned models only after reviewer approval |
+
+**Delivery preference:** build data and research first; add adaptive hypothetical trade planning before considering controlled demo orders. Any strategy with no demonstrated net edge can remain research-only. No live trading approval is implied.

@@ -168,3 +168,20 @@ A credible initial MVP means: a read-only MT5 → validated backend dataset; dat
 **G7:** ML/multi-agent justified by measurable incremental benefit beyond baselines.
 
 No dates or promised returns are implied by these gates.
+
+## 16. Advanced intelligence enhancements (proposed)
+
+The product's next research differentiators are formally specified in [Advanced Intelligence Features](ADVANCED_INTELLIGENCE_FEATURES.md). They expand the roadmap with versioned requirements and testable acceptance criteria:
+
+| Feature ID | Capability | Value |
+|---|---|---|
+| INT-01 | Historical Market Memory | Time-correct analog situations with outcomes kept out of historical inputs |
+| INT-02 | Economic Expectations Engine | Release surprise, revisions, market pricing and event response |
+| INT-03 | Multi-Scenario Simulator | Conditional bullish/bearish/neutral paths and evidence-based abstention |
+| INT-04 | Strategy Laboratory | Regime-aware out-of-sample comparison with costs and uncertainty |
+| INT-05 | Explainable Decision Reports | Fully traceable rationale, contradictions, adaptive levels and risk vetoes |
+| INT-06 | Market Intelligence Dashboard | Source-linked research overview, calendar, scenarios and lab |
+| INT-07 | Three-Layer Safety Architecture | Verifiable calculations → advisory AI → independent risk and MT5 |
+| INT-08 | Controlled Learning | Versioned journaling and offline retraining after approval |
+
+These features are **planned**, not delivered. In particular, speculative scenarios and institutional footprint proxies must not be shown as actual order flow or calibrated future-event probabilities without measurement. No AI module can bypass deterministic safety or turn on trading. The implementation sequence remains evidence-first: read-only prices → technical/fundamental research → explanation and lab → optional trained models/agents → separately approved demo execution.
