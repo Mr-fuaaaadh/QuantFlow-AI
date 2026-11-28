@@ -18,3 +18,8 @@ datasets/
 .DS_Store
 .idea/
 .vscode/
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+quantflow_dev_history.db
