@@ -26,3 +26,10 @@ Build an evidence-driven Forex research and MT5 **demo-only** execution system. 
 
 ## Current milestone
 Phase 0 repository foundation only. All trading execution disabled.
+
+## Agent handbook and authoritative references
+- All changes must respect **this root policy**, followed by relevant nested instructions: [backend/AGENTS.md](backend/AGENTS.md), [mt5/AGENTS.md](mt5/AGENTS.md), [docs/AGENTS.md](docs/AGENTS.md).
+- Use the [Documentation Index](docs/DOCUMENTATION_INDEX.md) to locate product requirements, implementation guidance, API contracts, testing, data/model governance, operations and security policies.
+- [CONTRIBUTING.md](CONTRIBUTING.md) and [.github/PULL_REQUEST_TEMPLATE.md](.github/PULL_REQUEST_TEMPLATE.md) define PR review and test evidence. [SECURITY.md](SECURITY.md) is the security policy.
+- Features described in specs are **not automatically implemented**; verify code and tests before claiming behavior.
+- Documentation and PR approval do not grant authorization for demo order execution, live trading, automatic deployment or increasing trading risk.
