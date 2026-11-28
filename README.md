@@ -64,3 +64,11 @@ No credentials or account identifiers in Git. No martingale/grid escalation. Mod
 Use feature branches and review PRs. No merge or deployment without explicit approval. See [AGENTS.md](AGENTS.md), [Architecture](docs/ARCHITECTURE.md) and [Roadmap](docs/ROADMAP.md).
 
 **Financial research software only.** Do not infer real institutional intent from OTC broker ticks or assume profitable returns.
+
+## Developer and agent handbook
+
+Read [Documentation Index](docs/DOCUMENTATION_INDEX.md) for the complete documentation map. AI coding agents must read [AGENTS.md](AGENTS.md) plus the nested instructions in [backend/AGENTS.md](backend/AGENTS.md), [mt5/AGENTS.md](mt5/AGENTS.md) or [docs/AGENTS.md](docs/AGENTS.md) before edits.
+
+Operational references: [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Development Guide](docs/DEVELOPMENT_GUIDE.md) · [API Contracts](docs/API_CONTRACTS.md) · [Testing Guide](docs/TESTING_GUIDE.md) · [Data Governance](docs/DATA_GOVERNANCE.md) · [Model Governance](docs/MODEL_GOVERNANCE.md) · [Runbook](docs/RUNBOOK.md) · [Deployment Plan](docs/DEPLOYMENT_PLAN.md) · [Architecture Decisions](docs/DECISIONS.md) · [Glossary](docs/GLOSSARY.md) · [Changelog](CHANGELOG.md).
+
+**All new handbook material documents standards and proposed future modules, not actual trading system capabilities.**
