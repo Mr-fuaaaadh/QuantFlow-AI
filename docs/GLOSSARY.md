@@ -1,0 +1,37 @@
+# QuantFlow AI Glossary
+
+- **FX / Forex:** Foreign exchange markets; currencies quoted in pairs.
+- **XAUUSD:** Gold priced in USD; a commodity quotation, not a currency pair.
+- **MT5:** MetaTrader 5 trading terminal.
+- **MQL5:** Native programming language for MT5 EAs/indicators.
+- **EA:** Expert Advisor, scripted terminal program.
+- **OHLC:** Open, high, low, close of a price bar.
+- **Tick:** Broker quote update; tick-volume counts updates, not consolidated traded units.
+- **Bid / Ask / Spread:** Sellable/buyable quote and their difference.
+- **ATR:** Average True Range, descriptive measure of price-range volatility.
+- **RR / R:R:** Potential reward relative to risk. A reported gross R:R does not include costs unless explicitly calculated.
+- **SL / TP:** Stop Loss / Take Profit, ideally derived from structure and opportunity rather than fixed arbitrary pip counts.
+- **Market structure:** Price-defined swing points, trends, breaks and reversals; precise definitions must be tested.
+- **BOS / CHoCH / MSS:** Break of Structure / Change of Character / Market Structure Shift (research conventions vary).
+- **SMC / ICT:** Smart Money Concepts / Inner Circle Trader-style technical frameworks; hypotheses, not bank-order evidence.
+- **FVG:** Fair Value Gap, a pattern-based price-imbalance hypothesis.
+- **Order Block:** Chosen historical candle/zone presumed relevant to supply/demand; objective rules required.
+- **Liquidity sweep:** Price trading beyond a suspected order cluster then reclaiming; cannot identify actual bank orders from spot quotes alone.
+- **COT:** CFTC Commitments of Traders, delayed futures positioning report.
+- **Open interest:** Outstanding futures contracts; not identical to spot broker tick volume.
+- **CVD:** Cumulative Volume Delta, requires meaningful trade-side/volume data; cannot be accurately derived from generic OTC tick counts.
+- **DXY:** US Dollar Index, a weighted USD index.
+- **CPI / PCE / NFP / GDP / PMI:** Inflation, consumer expenditure inflation, US payroll employment, output and business survey indicators.
+- **Hawkish / Dovish:** Relative tilt towards tighter or looser monetary policy.
+- **Economic surprise:** Actual release minus prior consensus forecast, with appropriate indicator units.
+- **Vintage:** The value version available at a specific historical time, including subsequent revisions as distinct releases.
+- **As-of / Point-in-time:** Query constrained to information published and available at a given instant.
+- **Lookahead bias / Leakage:** Future information entering earlier decisions or model features.
+- **Walk-forward:** Evaluation on successive unseen time periods after model development.
+- **Calibration:** Statistical checking of whether predicted confidence matches observed outcomes.
+- **MFE / MAE:** Maximum favorable / adverse price excursion after entry.
+- **HMM:** Hidden Markov Model for latent market-regime research.
+- **ONNX:** Model exchange format for some MT5/Python ML inference workflows.
+- **Fail closed:** Missing/invalid evidence or permission returns WAIT / no new order.
+- **Risk Guardian:** Independent rule-based controls rejecting unsafe or unauthorized actions.
+- **Shadow mode:** Research signals evaluated without sending any orders.
