@@ -262,6 +262,10 @@ A new **operator-only** workflow provides an Alembic baseline for **fresh isolat
 
 Read [Phase 1.4 migration and provenance guide](docs/PHASE_1_MIGRATIONS_PROVENANCE.md) before creating a new database. Do not run migrations against an existing production database or change the Ubuntu host without a separate review.
 
+## Phase 1.5 — Signed manual MT5 history transfer (code increment)
+
+A private **operator-run** Windows-to-Ubuntu transfer flow now includes an HMAC-SHA256 signed manifest, bounded SHA-256 file checks, fail-closed receiver verification, idempotent history import and read-only receipt health reports. No always-on synchronization, broker attestation or live order execution is implemented. See [Phase 1.5 Signed Sync](docs/PHASE_1_SIGNED_SYNC.md).
+
 ## Documentation hub
 
 | Start here | Focus |
