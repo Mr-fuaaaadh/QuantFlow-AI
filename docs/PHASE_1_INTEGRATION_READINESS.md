@@ -93,3 +93,33 @@ Record sanitized evidence: preflight results; Windows DEMO account confirmation 
 - Human sign-off on all security and operational evidence.
 
 **CI tests are synthetic and do not satisfy these real-environment gates.**
+
+## Supplemental offline checks and synthetic pipeline test (consolidated from PR #16)
+
+The separate `backend/tools/integration_readiness.py` is an **offline-only** precursor:
+it checks private inbox/spool directories, private HMAC/SSH keys, a pinned
+`known_hosts` file and the structural naming of a dedicated QuantFlow
+PostgreSQL URL. It deliberately makes **no SSH, MT5 or DB connection**. Its
+PASS status does not confirm database ownership, existence, schema readiness,
+signature validity or broker connectivity. It is complementary to the stricter
+`integration_preflight.py`, which verifies signed files and makes **read-only**
+database schema/source-identity queries.
+
+Example offline prerequisite check, only after separately approved private
+locations have been provisioned (paths are placeholders):
+
+```bash
+cd backend
+python tools/integration_readiness.py \
+  --inbox /home/quantflow/private-history \
+  --spool /home/quantflow/private-spool \
+  --hmac-key /home/quantflow/private-secret/quantflow.hmac \
+  --ssh-key /home/quantflow/private-secret/id_ed25519 \
+  --known-hosts /home/quantflow/private-secret/known_hosts
+```
+
+The signed JSON → SQLite spool → new disposable Alembic database → atomic
+receipt → duplicate replay **synthetic** integration test is located at
+`backend/tests/test_synthetic_e2e.py`. It is local only and cannot replace
+a real Windows DEMO MT5 → restricted Ubuntu SSH → isolated PostgreSQL
+acceptance test. Keep PR review and host deployment separate.
