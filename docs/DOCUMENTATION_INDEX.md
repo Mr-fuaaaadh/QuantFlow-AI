@@ -22,6 +22,8 @@
 
 ## Phase 1 implementation and API
 
+- [Phase 1.8 Integration Readiness](PHASE_1_INTEGRATION_READINESS.md) — local read-only preflight, manual Windows-to-Ubuntu acceptance and safe rollback.
+
 - [Phase 1.7 Inbox Hardening](PHASE_1_INBOX_HARDENING.md) — bounded crash recovery and ephemeral PostgreSQL CI verification.
 
 - [Phase 1.6 Durable Private Inbox](PHASE_1_DURABLE_INBOX.md) — manual queue, local atomic staging, bounded recovery and limitations.
