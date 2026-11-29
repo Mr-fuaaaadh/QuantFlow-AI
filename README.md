@@ -256,6 +256,12 @@ flowchart LR
 
 No calendar date or profit target is guaranteed. Each phase requires evidence, review and separate authorization for any future execution behavior. [Detailed roadmap and acceptance gates](docs/ROADMAP.md).
 
+## Phase 1.4 — Versioned history storage and broker-source audit (code increment)
+
+A new **operator-only** workflow provides an Alembic baseline for **fresh isolated** SQLite/PostgreSQL databases, source-bound ingestion receipts, duplicate-digest handling, and mandatory offline quality preflight. It **does not** migrate existing data, prove broker authenticity, complete continuous synchronization, or enable trades.
+
+Read [Phase 1.4 migration and provenance guide](docs/PHASE_1_MIGRATIONS_PROVENANCE.md) before creating a new database. Do not run migrations against an existing production database or change the Ubuntu host without a separate review.
+
 ## Documentation hub
 
 | Start here | Focus |
