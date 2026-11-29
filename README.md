@@ -274,6 +274,10 @@ An **operator-invoked** SQLite spool provides atomic local staging, bounded retr
 
 The private signed-history inbox now bounds crash-reclaimed lease attempts and closes SQLite connections deterministically. A separate **ephemeral PostgreSQL 16 GitHub Actions job** exercises Alembic, replay-idempotent history imports, and broker-source isolation. This does **not** complete real Windows MT5 → Ubuntu integration or deploy an always-on service. See [Phase 1.7 Inbox Hardening](docs/PHASE_1_INBOX_HARDENING.md).
 
+## Phase 1.8 — Integration readiness (code increment)
+
+A **read-only local preflight** now checks signed demo exports, directory/key permissions, Alembic revision and declared broker-source isolation before manual ingestion. The [Phase 1.8 integration runbook](docs/PHASE_1_INTEGRATION_READINESS.md) documents Windows DEMO → private Ubuntu acceptance, failure triage and controlled rollback. **Not deployed or end-to-end verified; no orders.**
+
 ## Documentation hub
 
 | Start here | Focus |
