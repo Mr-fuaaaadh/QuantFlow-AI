@@ -35,3 +35,8 @@ These items refine—not replace—the existing phases. Full specifications: [Ad
 ## Phase 1.4 incremental implementation
 
 This stage adds **new-database Alembic baseline, operator-asserted one-source-per-DB constraints and atomic SHA-256 import receipts**, plus a quality-audited operator import CLI. This is a code increment, not evidence of real Windows MT5, PostgreSQL or continuous secure ingestion. See [Phase 1.4 Migrations & Provenance](PHASE_1_MIGRATIONS_PROVENANCE.md). Full Phase 1 exit gates remain outstanding.
+
+
+## Phase 1.5 — Signed manual sync increment
+
+Signed file manifests, private SCP operator workflow, receiver verification and receipt freshness report are implemented as repository code. **Not an always-on service**. Security key distribution/rotation, trusted source attestation, durable nonce ledger, remote atomic handoff, actual Windows/Ubuntu/PostgreSQL tests and operational monitoring are still outstanding. See [Phase 1.5 Signed Sync](PHASE_1_SIGNED_SYNC.md).
