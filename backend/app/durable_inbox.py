@@ -19,6 +19,8 @@ from app.history_store import MAX_BATCH_BYTES
 
 
 def _private_spool(root: Path) -> Path:
+    if root.is_symlink():
+        raise ValueError("spool root cannot be a symlink")
     root = root.resolve()
     if root.exists() and root.is_symlink():
         raise ValueError("spool root cannot be a symlink")
@@ -93,12 +95,18 @@ def enqueue(
     # will be checked again when processed; spool is private operator-controlled.
     target = root / digest
     target.mkdir(mode=0o700, exist_ok=True)
-    _atomic_write(target / "batch.json", data)
-    _atomic_write(target / "manifest.json", envelope)
+    if target.is_symlink():
+        raise ValueError("spool job cannot be symlink")
+    # Never overwrite an already queued snapshot; immutable job bytes are
+    # crucial while a claim is being processed.
     with _connect(root) as db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT status FROM queue WHERE digest=?", (digest,)).fetchone()
         if row is None:
+            if (target / signed.filename).exists() or (target / "manifest.json").exists():
+                raise ValueError("unregistered existing spool files; quarantine for manual inspection")
+            _atomic_write(target / signed.filename, data)
+            _atomic_write(target / "manifest.json", envelope)
             db.execute(
                 """INSERT INTO queue
                  (digest,source_id,broker_label,filename,status,not_before,created_at)
