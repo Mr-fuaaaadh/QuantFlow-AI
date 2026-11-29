@@ -88,7 +88,7 @@ def test_quality_preflight_is_mandatory_for_operator_path(tmp_path):
     initialize_schema(engine)
     payload = example().model_dump(mode="json")
     payload["exported_at_utc"] = (NOW - timedelta(days=2)).isoformat()
-    payload["records"][0]["time_utc"] = (NOW - timedelta(days=2, minutes=5)).isoformat()
+    payload["records"][0]["time_utc"] = (datetime.fromisoformat(payload["records"][0]["time_utc"]) - timedelta(days=2)).isoformat()
     file = tmp_path / "old.json"
     file.write_text(json.dumps(payload))
     with pytest.raises(ValueError, match="STALE_EXPORT"):
