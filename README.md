@@ -270,6 +270,10 @@ A private **operator-run** Windows-to-Ubuntu transfer flow now includes an HMAC-
 
 An **operator-invoked** SQLite spool provides atomic local staging, bounded retries, crash-recoverable queue leases, and read-only queue status for signed demo history. This is **not** a scheduled/continuous pipeline, verified remote MT5 connection, or a trading engine. See [Phase 1.6 Durable Inbox](docs/PHASE_1_DURABLE_INBOX.md).
 
+## Phase 1.7 — Queue recovery & PostgreSQL CI (code increment)
+
+The private signed-history inbox now bounds crash-reclaimed lease attempts and closes SQLite connections deterministically. A separate **ephemeral PostgreSQL 16 GitHub Actions job** exercises Alembic, replay-idempotent history imports, and broker-source isolation. This does **not** complete real Windows MT5 → Ubuntu integration or deploy an always-on service. See [Phase 1.7 Inbox Hardening](docs/PHASE_1_INBOX_HARDENING.md).
+
 ## Documentation hub
 
 | Start here | Focus |

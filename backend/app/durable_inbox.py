@@ -11,6 +11,7 @@ import os
 import secrets
 import sqlite3
 import time
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -32,7 +33,8 @@ def _private_spool(root: Path) -> Path:
     return root
 
 
-def _connect(root: Path) -> sqlite3.Connection:
+@contextmanager
+def _connect(root: Path):
     db = sqlite3.connect(root / "queue.sqlite3", timeout=10, isolation_level=None)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA busy_timeout=10000")
@@ -51,7 +53,10 @@ def _connect(root: Path) -> sqlite3.Connection:
        created_at REAL NOT NULL,
        completed_at REAL
     )""")
-    return db
+    try:
+        yield db
+    finally:
+        db.close()
 
 
 def _atomic_write(path: Path, content: bytes) -> None:
@@ -120,20 +125,28 @@ def enqueue(
     return {"digest": digest, "status": result}
 
 
-def claim_next(root: Path, *, now: float | None = None, lease_seconds: int = 120):
+def claim_next(root: Path, *, now: float | None = None, lease_seconds: int = 120,
+               max_attempts: int = 3):
     """Atomic SQLite lease; expired PROCESSING jobs are eligible for recovery."""
-    if lease_seconds < 1:
-        raise ValueError("lease_seconds must be positive")
+    if lease_seconds < 1 or max_attempts < 1:
+        raise ValueError("lease_seconds and max_attempts must be positive")
     root = _private_spool(root)
     now = time.time() if now is None else now
     with _connect(root) as db:
         db.execute("BEGIN IMMEDIATE")
+        db.execute(
+            """UPDATE queue SET status='FAILED', lease_until=NULL,
+               error_code='LEASE_RETRIES_EXHAUSTED'
+               WHERE status='PROCESSING' AND attempts>=?
+               AND lease_until<=?""",
+            (max_attempts, now),
+        )
         row = db.execute(
             """SELECT * FROM queue WHERE
-                (status='PENDING' AND not_before<=?)
-                 OR (status='PROCESSING' AND lease_until<=?)
+                (status='PENDING' AND not_before<=? AND attempts<?)
+                 OR (status='PROCESSING' AND lease_until<=? AND attempts<?)
                 ORDER BY created_at ASC LIMIT 1""",
-            (now, now),
+            (now, max_attempts, now, max_attempts),
         ).fetchone()
         if row is None:
             db.execute("COMMIT")
