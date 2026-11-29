@@ -278,6 +278,10 @@ The private signed-history inbox now bounds crash-reclaimed lease attempts and c
 
 A **read-only local preflight** now checks signed demo exports, directory/key permissions, Alembic revision and declared broker-source isolation before manual ingestion. The [Phase 1.8 integration runbook](docs/PHASE_1_INTEGRATION_READINESS.md) documents Windows DEMO → private Ubuntu acceptance, failure triage and controlled rollback. **Not deployed or end-to-end verified; no orders.**
 
+## Phase 1.9 — Operator-run real-environment acceptance probes
+
+Windows **DEMO-only** read-only terminal probe and isolated PostgreSQL **SELECT-only** import receipt audit now supply sanitized acceptance evidence. Synthetic CI cannot substitute for real Windows → Ubuntu connectivity, which is **not yet verified**. See [Phase 1.9 Real Acceptance](docs/PHASE_1_REAL_ACCEPTANCE.md).
+
 ## Documentation hub
 
 | Start here | Focus |
