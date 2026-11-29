@@ -22,6 +22,8 @@
 
 ## Phase 1 implementation and API
 
+- [Phase 1.8 Integration Readiness](PHASE_1_INTEGRATION_READINESS.md) — offline preflight, synthetic end-to-end tests, manual evidence checklist and non-destructive recovery runbook.
+
 - [Phase 1.7 Inbox Hardening](PHASE_1_INBOX_HARDENING.md) — bounded crash recovery and ephemeral PostgreSQL CI verification.
 
 - [Phase 1.6 Durable Private Inbox](PHASE_1_DURABLE_INBOX.md) — manual queue, local atomic staging, bounded recovery and limitations.
