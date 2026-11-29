@@ -22,6 +22,8 @@
 
 ## Phase 1 implementation and API
 
+- [Phase 1.9 Real Acceptance](PHASE_1_REAL_ACCEPTANCE.md) — operator-only Windows DEMO terminal probe, isolated database receipt audit, and real-host verification checklist.
+
 - [Phase 1.8 Integration Readiness](PHASE_1_INTEGRATION_READINESS.md) — local read-only preflight, manual Windows-to-Ubuntu acceptance and safe rollback.
 
 - [Phase 1.7 Inbox Hardening](PHASE_1_INBOX_HARDENING.md) — bounded crash recovery and ephemeral PostgreSQL CI verification.
