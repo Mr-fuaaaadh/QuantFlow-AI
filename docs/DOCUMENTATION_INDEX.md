@@ -22,6 +22,8 @@
 
 ## Phase 1 implementation and API
 
+- [Phase 1.6 Durable Private Inbox](PHASE_1_DURABLE_INBOX.md) — manual queue, local atomic staging, bounded recovery and limitations.
+
 - [Phase 1.5 Signed Transfer](PHASE_1_SIGNED_SYNC.md) — one-shot Windows operator upload, HMAC manifest and receiver, replay limitations, import receipt health.
 
 - [Phase 1 Quote Snapshot](PHASE_1_MARKET_DATA.md) — Windows DEMO quote exporter and local latest-snapshot API.

@@ -266,6 +266,10 @@ Read [Phase 1.4 migration and provenance guide](docs/PHASE_1_MIGRATIONS_PROVENAN
 
 A private **operator-run** Windows-to-Ubuntu transfer flow now includes an HMAC-SHA256 signed manifest, bounded SHA-256 file checks, fail-closed receiver verification, idempotent history import and read-only receipt health reports. No always-on synchronization, broker attestation or live order execution is implemented. See [Phase 1.5 Signed Sync](docs/PHASE_1_SIGNED_SYNC.md).
 
+## Phase 1.6 — Durable private inbox (code increment)
+
+An **operator-invoked** SQLite spool provides atomic local staging, bounded retries, crash-recoverable queue leases, and read-only queue status for signed demo history. This is **not** a scheduled/continuous pipeline, verified remote MT5 connection, or a trading engine. See [Phase 1.6 Durable Inbox](docs/PHASE_1_DURABLE_INBOX.md).
+
 ## Documentation hub
 
 | Start here | Focus |

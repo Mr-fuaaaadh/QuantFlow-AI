@@ -40,3 +40,8 @@ This stage adds **new-database Alembic baseline, operator-asserted one-source-pe
 ## Phase 1.5 — Signed manual sync increment
 
 Signed file manifests, private SCP operator workflow, receiver verification and receipt freshness report are implemented as repository code. **Not an always-on service**. Security key distribution/rotation, trusted source attestation, durable nonce ledger, remote atomic handoff, actual Windows/Ubuntu/PostgreSQL tests and operational monitoring are still outstanding. See [Phase 1.5 Signed Sync](PHASE_1_SIGNED_SYNC.md).
+
+
+## Phase 1.6 — Durable private inbox (increment)
+
+An operator-invoked local SQLite spool tracks signed demo-batch imports through PENDING/PROCESSING/DONE/FAILED, bounded database retry, atomic local staging and expiration-based claim recovery. The code is **not** a live continuous sync service: no scheduler, deployed operator user, remote atomic rename, live broker connection or PostgreSQL integration evidence. See [Phase 1.6 Durable Private Inbox](PHASE_1_DURABLE_INBOX.md).
