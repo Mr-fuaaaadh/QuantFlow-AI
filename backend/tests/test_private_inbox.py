@@ -143,3 +143,29 @@ def test_status_empty(tmp_path):
         "queue": {"PENDING": 0, "PROCESSING": 0, "DONE": 0, "FAILED": 0},
         "total": 0,
     }
+
+
+def test_expired_third_lease_becomes_failed_not_fourth_attempt(tmp_path):
+    file, manifest, key = files(tmp_path)
+    root = tmp_path / "spool"
+    add(root, file, manifest, key)
+    base = 100000000000.0
+    for attempt in (1, 2, 3):
+        claim = claim_next(root, now=base + (attempt - 1) * 10, lease_seconds=5)
+        assert claim["attempts"] == attempt
+    assert claim_next(root, now=base + 31, lease_seconds=5) is None
+    assert status(root)["queue"]["FAILED"] == 1
+
+
+def test_stale_worker_cannot_overwrite_new_worker_receipt(tmp_path):
+    file, manifest, key = files(tmp_path)
+    root = tmp_path / "spool"
+    add(root, file, manifest, key)
+    first = claim_next(root, now=100000000000.0, lease_seconds=5)
+    current = claim_next(root, now=100000000006.0, lease_seconds=5)
+    assert current["attempts"] == 2
+    with pytest.raises(RuntimeError, match="Lease is no longer owned"):
+        finish(root, first["digest"], success=True, attempts=first["attempts"],
+               now=100000000007.0)
+    assert finish(root, current["digest"], success=True,
+                  attempts=current["attempts"], now=100000000007.0) == "DONE"
