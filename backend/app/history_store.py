@@ -58,16 +58,58 @@ class StoredTick(Base):
     __table_args__ = (UniqueConstraint("symbol", "time_msc"),)
 
 
+
+class DataSource(Base):
+    """Operator-asserted source identity; this is not broker authentication."""
+    __tablename__ = "mt5_data_sources"
+    source_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    broker_label: Mapped[str] = mapped_column(String(128))
+    first_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class IngestionEvent(Base):
+    """Atomic source-linked receipt for a vetted batch digest."""
+    __tablename__ = "mt5_ingestion_events"
+    digest: Mapped[str] = mapped_column(String(64), primary_key=True)
+    source_id: Mapped[str] = mapped_column(String(96), ForeignKey("mt5_data_sources.source_id"))
+    symbol: Mapped[str] = mapped_column(String(64))
+    timeframe: Mapped[str] = mapped_column(String(8))
+    inserted: Mapped[int] = mapped_column(Integer)
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
 def initialize_schema(engine):
     """Explicit admin-only operation; never invoked by HTTP or auto-start."""
     Base.metadata.create_all(engine)
 
 
-def import_batch(engine, batch: HistoryBatch, *, digest: str) -> dict:
+def import_batch(engine, batch: HistoryBatch, *, digest: str, source_id: str | None = None, broker_label: str | None = None) -> dict:
     """Atomic, idempotent file-level import, including overlapping batches."""
     with Session(engine) as session:
         with session.begin():
+            # Existing bar/tick uniqueness lacks a broker dimension.
+            # Never mix different asserted broker feeds inside one DB.
+            registered = session.scalars(select(DataSource)).all()
+            if source_id is not None:
+                clean_id = source_id.replace("-", "").replace("_", "").replace(".", "")
+                if not clean_id.isalnum() or len(source_id) > 96:
+                    raise ValueError("Invalid source_id")
+                if not broker_label or not broker_label.strip() or len(broker_label) > 128:
+                    raise ValueError("Broker label is required")
+                if any(row.source_id != source_id or row.broker_label != broker_label for row in registered):
+                    raise ValueError("Database is bound to another broker source")
+                if not registered:
+                    if session.scalar(select(ImportBatch.digest).limit(1)) is not None:
+                        raise ValueError("Legacy history cannot be attributed automatically")
+                    session.add(DataSource(
+                        source_id=source_id, broker_label=broker_label,
+                        first_seen_at=datetime.now(timezone.utc),
+                    ))
+                    session.flush()
+            elif registered:
+                raise ValueError("Provenance-bound DB requires explicit source_id")
             if session.get(ImportBatch, digest) is not None:
+                if source_id is not None and session.get(IngestionEvent, digest) is None:
+                    raise ValueError("Existing digest has no provenance receipt")
                 return {"inserted": 0, "already_imported": True}
             inserted = 0
             for record in batch.records:
@@ -99,10 +141,16 @@ def import_batch(engine, batch: HistoryBatch, *, digest: str) -> dict:
                     ))
                 session.flush()
                 inserted += 1
+            imported_at = datetime.now(timezone.utc)
             session.add(ImportBatch(
                 digest=digest, symbol=batch.broker_symbol, timeframe=batch.timeframe,
-                inserted=inserted, imported_at=datetime.now(timezone.utc),
+                inserted=inserted, imported_at=imported_at,
             ))
+            if source_id is not None:
+                session.add(IngestionEvent(
+                    digest=digest, source_id=source_id, symbol=batch.broker_symbol,
+                    timeframe=batch.timeframe, inserted=inserted, imported_at=imported_at,
+                ))
         return {"inserted": inserted, "already_imported": False}
 
 

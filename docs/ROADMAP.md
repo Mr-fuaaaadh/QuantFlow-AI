@@ -30,3 +30,8 @@ These items refine—not replace—the existing phases. Full specifications: [Ad
 | P2 | Controlled Learning | Reproducible experiments and journal | Offline versioned models only after reviewer approval |
 
 **Delivery preference:** build data and research first; add adaptive hypothetical trade planning before considering controlled demo orders. Any strategy with no demonstrated net edge can remain research-only. No live trading approval is implied.
+
+
+## Phase 1.4 incremental implementation
+
+This stage adds **new-database Alembic baseline, operator-asserted one-source-per-DB constraints and atomic SHA-256 import receipts**, plus a quality-audited operator import CLI. This is a code increment, not evidence of real Windows MT5, PostgreSQL or continuous secure ingestion. See [Phase 1.4 Migrations & Provenance](PHASE_1_MIGRATIONS_PROVENANCE.md). Full Phase 1 exit gates remain outstanding.
