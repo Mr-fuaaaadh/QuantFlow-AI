@@ -22,6 +22,8 @@
 
 ## Phase 1 implementation and API
 
+- [Phase 1.5 Signed Transfer](PHASE_1_SIGNED_SYNC.md) — one-shot Windows operator upload, HMAC manifest and receiver, replay limitations, import receipt health.
+
 - [Phase 1 Quote Snapshot](PHASE_1_MARKET_DATA.md) — Windows DEMO quote exporter and local latest-snapshot API.
 - [Phase 1.4 Migrations & Provenance](PHASE_1_MIGRATIONS_PROVENANCE.md) — Alembic baseline (new DB only), source receipts, replay-safe import preflight and boundaries.
 - [Phase 1 Historical Storage](PHASE_1_HISTORICAL_STORAGE.md) — bounded bars/ticks, manual private SCP, isolated SQL import, limitations.
