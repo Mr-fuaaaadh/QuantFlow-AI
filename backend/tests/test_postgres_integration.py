@@ -62,3 +62,20 @@ def test_postgres_migrations_source_and_dedupe(monkeypatch):
         engine.dispose()
 
 pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")
+
+
+# Explicitly include the real (unmocked) approval gate test in CI jobs that
+# target only this historical PostgreSQL integration test module.
+from test_phase_1_15_postgres_gate import test_postgres_real_approval_gate as _real_gate
+
+
+def test_postgres_unmocked_approval_gate(tmp_path, monkeypatch):
+    # Module-level legacy_synthetic_import fixture is active in this file;
+    # restore the genuine functions for this specific test only.
+    from app import history_store
+    from app.import_approval import require_import_approval
+    from app.history_store import verify_digest_binding
+    with monkeypatch.context() as restore:
+        restore.setattr(history_store, "require_import_approval", require_import_approval)
+        restore.setattr(history_store, "verify_digest_binding", verify_digest_binding)
+        _real_gate(tmp_path, monkeypatch)
