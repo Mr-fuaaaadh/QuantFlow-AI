@@ -23,9 +23,10 @@ def classify_gap(symbol: str, start: datetime, end: datetime) -> dict:
                 "requires_manual_review": True}
     # A Friday-to-Sunday/Monday span is consistent with the regular OTC
     # trading week, but the precise opening and holiday exception are unknown.
-    crosses_weekend = any(
+    days = (end.date() - start.date()).days
+    crosses_weekend = days >= 7 or any(
         (start + timedelta(days=i)).weekday() >= 5
-        for i in range((end.date() - start.date()).days + 1)
+        for i in range(days + 1)
     )
     if crosses_weekend:
         kind = "WEEKEND_CLOSURE_PLAUSIBLE"
