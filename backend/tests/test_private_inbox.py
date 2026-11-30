@@ -169,3 +169,5 @@ def test_stale_worker_cannot_overwrite_new_worker_receipt(tmp_path):
                now=100000000007.0)
     assert finish(root, current["digest"], success=True,
                   attempts=current["attempts"], now=100000000007.0) == "DONE"
+
+pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")
