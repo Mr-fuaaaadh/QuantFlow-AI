@@ -12,7 +12,6 @@ import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from server_wall_time import correct_records
 
 TIMEFRAMES = ("M1", "M5", "M15", "H1", "H4", "D1", "TICK")
 
@@ -82,6 +81,7 @@ def export_history(mt5, symbol: str, timeframe: str, count: int, *,
             raise RuntimeError("MT5 returned more records than requested")
         records.sort(key=lambda x: x.get("time_msc", x["time_utc"]))
         if timestamp_policy == "explicit-eet-eest-wall-clock":
+            from server_wall_time import correct_records
             records, evidence = correct_records(records, timeframe=timeframe)
             if audit is not None:
                 audit.extend(evidence)
