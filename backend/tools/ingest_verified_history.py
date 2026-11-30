@@ -26,7 +26,7 @@ def ingest_file(engine, file: Path, *, source_id: str, broker_label: str) -> dic
             ",".join(sorted({issue.code for issue in quality.issues}))
         )
     return import_batch(
-        engine, batch, digest=digest, source_id=source_id, broker_label=broker_label
+        engine, batch, digest=digest, source_id=source_id, broker_label=broker_label, raw_bytes=file.read_bytes()
     )
 
 
