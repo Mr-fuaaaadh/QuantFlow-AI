@@ -22,6 +22,8 @@
 
 ## Phase 1 implementation and API
 
+- [Phase 1.11 local acceptance](PHASE_1_11_LOCAL_DATA_ACCEPTANCE.md) — offline batch/sidecar reconciliation, unresolved broker UTC evidence, exact holiday gap review; **never auto-approves import**.
+
 - [MetaQuotes-Demo timestamp normalization](MT5_DEMO_TIME_NORMALIZATION.md) — opt-in EET/EEST hypothesis, DST ambiguity rejection and local raw timestamp audit.
 
 - [Phase 1.9 Real Acceptance](PHASE_1_REAL_ACCEPTANCE.md) — operator-only Windows DEMO terminal probe, isolated database receipt audit, and real-host verification checklist.
