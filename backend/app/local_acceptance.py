@@ -11,6 +11,7 @@ from pathlib import Path
 import json
 
 from app.data_quality import TIMEFRAME_SECONDS, assess_batch
+from app.session_context import classify_gap
 from app.history_store import MAX_BATCH_BYTES, load_batch_file
 from app.history_models import HistoryBatch
 
@@ -92,6 +93,7 @@ def inspect_local_batch(path: Path, *, now: datetime | None = None) -> dict:
                         "end_utc": b.time_utc.isoformat(),
                         "duration_minutes": gap_seconds // 60,
                         "classification": "REQUIRES_BROKER_SESSION_EVIDENCE",
+                        "session_context": classify_gap(batch.broker_symbol, a.time_utc, b.time_utc),
                     })
         result["candidate_for_manual_review"] = True
         result["reason"] = "PENDING_INDEPENDENT_UTC_AND_SESSION_EVIDENCE"
