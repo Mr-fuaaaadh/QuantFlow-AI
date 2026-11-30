@@ -22,6 +22,8 @@
 
 ## Phase 1 implementation and API
 
+- [MetaQuotes-Demo timestamp normalization](MT5_DEMO_TIME_NORMALIZATION.md) — opt-in EET/EEST hypothesis, DST ambiguity rejection and local raw timestamp audit.
+
 - [Phase 1.9 Real Acceptance](PHASE_1_REAL_ACCEPTANCE.md) — operator-only Windows DEMO terminal probe, isolated database receipt audit, and real-host verification checklist.
 
 - [Phase 1.8 Integration Readiness](PHASE_1_INTEGRATION_READINESS.md) — local read-only preflight, manual Windows-to-Ubuntu acceptance and safe rollback.

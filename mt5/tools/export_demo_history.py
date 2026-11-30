@@ -12,10 +12,15 @@ import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+
 TIMEFRAMES = ("M1", "M5", "M15", "H1", "H4", "D1", "TICK")
 
 
-def export_history(mt5, symbol: str, timeframe: str, count: int) -> dict:
+def export_history(mt5, symbol: str, timeframe: str, count: int, *,
+                   timestamp_policy: str = 'utc',
+                   audit: list | None = None) -> dict:
+    if timestamp_policy not in ("utc", "explicit-eet-eest-wall-clock"):
+        raise ValueError("unapproved timestamp policy")
     if timeframe not in TIMEFRAMES or not 1 <= count <= 10000:
         raise ValueError("invalid timeframe or record count")
     if not mt5.initialize():
@@ -75,6 +80,11 @@ def export_history(mt5, symbol: str, timeframe: str, count: int) -> dict:
         if len(records) > count:
             raise RuntimeError("MT5 returned more records than requested")
         records.sort(key=lambda x: x.get("time_msc", x["time_utc"]))
+        if timestamp_policy == "explicit-eet-eest-wall-clock":
+            from server_wall_time import correct_records
+            records, evidence = correct_records(records, timeframe=timeframe)
+            if audit is not None:
+                audit.extend(evidence)
         if records[-1]["time_utc"] > now.isoformat():
             raise RuntimeError("Future-dated history")
         return {
@@ -92,12 +102,26 @@ def main():
     p.add_argument("--timeframe", choices=TIMEFRAMES, default="M5")
     p.add_argument("--count", type=int, default=500)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--timestamp-policy", choices=("utc", "explicit-eet-eest-wall-clock"), default="utc")
+    p.add_argument("--acknowledge-nonstandard-broker-clock", action="store_true")
     args = p.parse_args()
+    if args.timestamp_policy != "utc" and not args.acknowledge_nonstandard_broker_clock:
+        p.error("nonstandard broker wall clock requires explicit operator acknowledgement")
     import MetaTrader5 as mt5
 
-    payload = export_history(mt5, args.symbol, args.timeframe, args.count)
+    evidence = []
+    payload = export_history(mt5, args.symbol, args.timeframe, args.count,
+                             timestamp_policy=args.timestamp_policy, audit=evidence)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     # Never append different batch objects or include broker credentials.
+    if evidence:
+        # Keep private unaltered raw wall timestamps out of schema 1.0 and
+        # preserve a separate local per-record audit for operator review.
+        audit_path = args.output.with_name(args.output.name + ".timestamp-audit.json")
+        if audit_path.exists() or args.output.exists():
+            p.error("refusing to overwrite existing normalized history or audit")
+        with audit_path.open("x", encoding="utf-8") as stream:
+            json.dump({"policy": args.timestamp_policy, "records": evidence}, stream)
     args.output.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     print("Exported", len(payload["records"]), args.symbol, args.timeframe, "records")
 

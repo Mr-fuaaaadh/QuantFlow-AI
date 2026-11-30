@@ -282,6 +282,10 @@ A **read-only local preflight** now checks signed demo exports, directory/key pe
 
 Windows **DEMO-only** read-only terminal probe and isolated PostgreSQL **SELECT-only** import receipt audit now supply sanitized acceptance evidence. Synthetic CI cannot substitute for real Windows → Ubuntu connectivity, which is **not yet verified**. See [Phase 1.9 Real Acceptance](docs/PHASE_1_REAL_ACCEPTANCE.md).
 
+## Broker timestamp discrepancy (read-only research)
+
+Observed MetaQuotes-Demo XAUUSD/EURUSD demo ticks appear about two hours ahead of Windows UTC on 2026-11-30. Exporter retains strict UTC by default; optional operator-attested EET/EEST wall-clock hypothesis with per-record private audit is documented at [MT5 timestamp normalization](docs/MT5_DEMO_TIME_NORMALIZATION.md). This discrepancy is **not independently resolved**; no automatic import or trading is authorized.
+
 ## Documentation hub
 
 | Start here | Focus |
