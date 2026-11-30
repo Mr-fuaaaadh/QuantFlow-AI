@@ -66,3 +66,5 @@
 
 ## Phase 1.14 proposed import gate
 - [Mandatory Digest-Bound Import Approval](PHASE_1_14_IMPORT_APPROVAL.md) — Draft PR only; no real data import authorized.
+
+- [Phase 1.19 — Independent MT5 Evidence Workflow](PHASE_1_19_INDEPENDENT_EVIDENCE.md) — offline private evidence digest inventory; independent verification pending.
