@@ -15,6 +15,7 @@ from pathlib import Path
 from sqlalchemy import create_engine
 
 from app.history_store import import_batch, initialize_schema, load_batch_file
+from app.import_safety import reject_unverified_timestamp_sidecar
 
 
 def main():
@@ -34,6 +35,7 @@ def main():
             initialize_schema(engine)
             print("History schema initialized (isolated database only)")
         else:
+            reject_unverified_timestamp_sidecar(args.file)
             batch, digest = load_batch_file(args.file)
             result = import_batch(engine, batch, digest=digest)
             print("Imported", batch.broker_symbol, batch.timeframe, result)
