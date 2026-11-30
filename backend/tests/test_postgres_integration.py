@@ -69,6 +69,8 @@ pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")
 from test_phase_1_15_postgres_gate import test_postgres_real_approval_gate as _real_gate
 
 
+@pytest.mark.skipif(not os.environ.get("QUANTFLOW_TEST_POSTGRES_URL"),
+                    reason="Only disposable CI PostgreSQL service")
 def test_postgres_unmocked_approval_gate(tmp_path, monkeypatch):
     # Module-level legacy_synthetic_import fixture is active in this file;
     # restore the genuine functions for this specific test only.
