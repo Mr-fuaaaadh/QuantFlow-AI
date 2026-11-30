@@ -19,6 +19,9 @@ import pytest
 
 @dataclass
 class TestSummary:
+    # Imported into tests, but this is a report data container, not a test class.
+    __test__ = False
+
     counts: Counter[str] = field(default_factory=Counter)
     failures: list[tuple[str, str]] = field(default_factory=list)
     skipped: list[tuple[str, str]] = field(default_factory=list)
