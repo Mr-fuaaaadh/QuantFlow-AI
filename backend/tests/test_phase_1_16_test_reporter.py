@@ -14,6 +14,10 @@ def report(*, when="call", outcome="passed", nodeid="tests/test_demo.py::test_ex
     )
 
 
+def test_report_data_class_is_not_collected_by_pytest():
+    assert TestSummary.__test__ is False
+
+
 def test_branded_summary_counts_and_safety_footer():
     result = TestSummary(counts=Counter(passed=142, skipped=3), collected=145, duration=4.13,
                          warnings=Counter({"DeprecationWarning": 4}))
