@@ -26,6 +26,7 @@ class TestSummary:
     duration: float = 0.0
     collected: int = 0
     interrupted: bool = False
+    exit_code: int = 0
 
 
 class Reporter:
@@ -36,6 +37,12 @@ class Reporter:
     @pytest.hookimpl
     def pytest_collection_finish(self, session: Any) -> None:
         self.summary.collected = len(session.items)
+
+    @pytest.hookimpl
+    def pytest_collectreport(self, report: Any) -> None:
+        if report.failed:
+            self.summary.counts["errors"] += 1
+            self.summary.failures.append((report.nodeid + " [collection]", str(report.longrepr)))
 
     @pytest.hookimpl
     def pytest_runtest_logreport(self, report: Any) -> None:
@@ -72,6 +79,7 @@ class Reporter:
     def pytest_sessionfinish(self, session: Any, exitstatus: int) -> None:
         self.summary.duration = time.perf_counter() - self._start
         self.summary.interrupted = exitstatus == 2
+        self.summary.exit_code = int(exitstatus)
 
 
 def render(summary: TestSummary, *, color: bool = False, max_failure_lines: int = 24) -> str:
@@ -87,7 +95,7 @@ def render(summary: TestSummary, *, color: bool = False, max_failure_lines: int 
     errors = counts["errors"]
     skipped = counts["skipped"]
     warnings = sum(summary.warnings.values())
-    successful = not failed and not errors and not summary.interrupted
+    successful = summary.exit_code == 0 and not failed and not errors and not summary.interrupted
     status = "PASS" if successful else "FAIL"
     lines = [
         line,
@@ -149,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     except KeyboardInterrupt:
         exit_code = 2
         reporter.summary.interrupted = True
+    reporter.summary.exit_code = exit_code
     if reporter.summary.duration == 0:
         reporter.summary.duration = time.perf_counter() - reporter._start
     use_color = args.color == "always" or (
