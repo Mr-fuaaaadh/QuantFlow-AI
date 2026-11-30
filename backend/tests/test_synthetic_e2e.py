@@ -5,6 +5,7 @@ The separate PostgreSQL integration job covers SQL dialect compatibility.
 """
 import importlib.util
 import json
+import pytest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -74,3 +75,5 @@ def test_synthetic_full_private_pipeline(tmp_path, monkeypatch):
             assert session.scalar(select(func.count()).select_from(StoredBar)) == 1
     finally:
         engine.dispose()
+
+pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")
