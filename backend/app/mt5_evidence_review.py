@@ -33,7 +33,7 @@ def build_evidence_review() -> dict:
             "duration_minutes": duration,
             "context": classify_gap(symbol, start, end),
             "broker_historical_session_evidence": "MISSING",
-            "independent_timestamp_corrobation": "MISSING",
+            "independent_timestamp_corroboration": "MISSING",
             "review_status": "PENDING",
         })
     return {
