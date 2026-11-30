@@ -42,7 +42,7 @@
 - [API Contracts](API_CONTRACTS.md) — real routes and schemas vs future proposals.
 - [Architecture](ARCHITECTURE.md) — concise entry point / blueprint link.
 
-## Engineering, security and operations
+- [Phase 1.17 Stability & Evidence Clearance](PHASE_1_17_STABILITY_EVIDENCE.md) — PostgreSQL CI audit, Alembic warning cleanup and unresolved MT5 evidence gates.\n\n## Engineering, security and operations
 
 - [Development Guide](DEVELOPMENT_GUIDE.md) — local work and feature branches.
 - [Testing Guide](TESTING_GUIDE.md) — tests and real broker validation requirements.
