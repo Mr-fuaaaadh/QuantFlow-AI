@@ -131,3 +131,5 @@ def test_unsafe_filename_fails(tmp_path):
     with pytest.raises(ValueError):
         verify_package(batch, manifest, key,
             expected_source_id="broker_demo_A", expected_broker_label="Broker A DEMO")
+
+pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")

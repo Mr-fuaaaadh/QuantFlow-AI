@@ -13,6 +13,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 from app.history_models import Bar, HistoryBatch, Tick
+from app.import_approval import require_import_approval
 
 MAX_BATCH_BYTES = 3_000_000
 
@@ -82,8 +83,17 @@ def initialize_schema(engine):
     Base.metadata.create_all(engine)
 
 
-def import_batch(engine, batch: HistoryBatch, *, digest: str, source_id: str | None = None, broker_label: str | None = None) -> dict:
-    """Atomic, idempotent file-level import, including overlapping batches."""
+def verify_digest_binding(batch: HistoryBatch, digest: str, raw_bytes: bytes | None) -> None:
+    if not isinstance(raw_bytes, bytes) or hashlib.sha256(raw_bytes).hexdigest() != digest:
+        raise ValueError("IMPORT_DIGEST_NOT_BOUND_TO_BATCH")
+    if HistoryBatch.model_validate(json.loads(raw_bytes)) != batch:
+        raise ValueError("IMPORT_BATCH_CONTENT_MISMATCH")
+
+
+def import_batch(engine, batch: HistoryBatch, *, digest: str, source_id: str | None = None, broker_label: str | None = None, raw_bytes: bytes | None = None) -> dict:
+    """Atomic, idempotent import. Approval required even for duplicate replays."""
+    verify_digest_binding(batch, digest, raw_bytes)
+    require_import_approval(digest, batch.broker_symbol, batch.timeframe)
     with Session(engine) as session:
         with session.begin():
             # Existing bar/tick uniqueness lacks a broker dimension.

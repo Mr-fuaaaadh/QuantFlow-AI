@@ -107,3 +107,5 @@ def test_source_receipt_rolls_back_on_invalid_source_id():
     with Session(engine) as session:
         assert session.scalar(select(func.count()).select_from(ImportBatch)) == 0
         assert session.scalar(select(func.count()).select_from(DataSource)) == 0
+
+pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")

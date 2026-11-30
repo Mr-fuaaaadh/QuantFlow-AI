@@ -136,3 +136,7 @@ def test_acceptance_rejects_unmigrated_database_and_bad_digest():
     assert report(engine, expected_source="demo_broker", digest="a"*64)["status"] == "FAIL"
     with pytest.raises(ValueError, match="digest"):
         report(engine, expected_source="demo_broker", digest="not-sha256")
+
+# Legacy receipt-report tests use synthetic placeholder digests; the real
+# import approval and digest gate is tested unmocked in test_import_approval.py.
+pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")

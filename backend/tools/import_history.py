@@ -37,7 +37,7 @@ def main():
         else:
             reject_unverified_timestamp_sidecar(args.file)
             batch, digest = load_batch_file(args.file)
-            result = import_batch(engine, batch, digest=digest)
+            result = import_batch(engine, batch, digest=digest, raw_bytes=args.file.read_bytes())
             print("Imported", batch.broker_symbol, batch.timeframe, result)
     finally:
         engine.dispose()

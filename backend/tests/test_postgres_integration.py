@@ -60,3 +60,5 @@ def test_postgres_migrations_source_and_dedupe(monkeypatch):
                          source_id="Other_Demo", broker_label="Different broker")
     finally:
         engine.dispose()
+
+pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")
