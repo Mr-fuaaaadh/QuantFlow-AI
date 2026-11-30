@@ -12,10 +12,12 @@ from sqlalchemy import create_engine, inspect, text
 
 from app.data_quality import assess_batch
 from app.history_store import import_batch, load_batch_file
+from app.import_safety import reject_unverified_timestamp_sidecar
 
 
 def ingest_file(engine, file: Path, *, source_id: str, broker_label: str) -> dict:
     """Validate before any database mutation, then record atomic source receipt."""
+    reject_unverified_timestamp_sidecar(file)
     batch, digest = load_batch_file(file)
     quality = assess_batch(batch)
     if not quality.accepted_for_research:
