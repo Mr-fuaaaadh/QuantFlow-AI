@@ -101,3 +101,5 @@ def test_file_size_limit(tmp_path):
     p.write_bytes(b"x" * 3000001)
     with pytest.raises(ValueError):
         load_batch_file(p)
+
+pytestmark = pytest.mark.usefixtures("legacy_synthetic_import")
