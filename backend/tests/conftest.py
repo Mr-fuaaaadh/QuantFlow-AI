@@ -8,5 +8,7 @@ import pytest
 
 @pytest.fixture
 def legacy_synthetic_import(monkeypatch):
+    monkeypatch.setattr("app.history_store.verify_digest_binding",
+                        lambda batch, digest, raw_bytes: None)
     monkeypatch.setattr("app.history_store.require_import_approval",
                         lambda digest, symbol, timeframe: None)
