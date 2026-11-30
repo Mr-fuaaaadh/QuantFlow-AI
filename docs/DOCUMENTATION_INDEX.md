@@ -63,3 +63,6 @@
 - [Contributing](../CONTRIBUTING.md) · [Security Policy](../SECURITY.md) · [PR Template](../.github/PULL_REQUEST_TEMPLATE.md).
 
 **Instruction precedence:** legal and safety requirements > root AGENTS.md > applicable nested AGENTS.md > other references. A proposed architecture diagram never proves a feature exists. Code, CI, Windows MT5 integration and personal server deployment must be independently validated.
+
+## Phase 1.14 proposed import gate
+- [Mandatory Digest-Bound Import Approval](PHASE_1_14_IMPORT_APPROVAL.md) — Draft PR only; no real data import authorized.
