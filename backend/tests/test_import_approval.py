@@ -30,6 +30,8 @@ def signed_receipt(tmp_path, monkeypatch, digest, *, changes=None, sign=True):
     root.mkdir(exist_ok=True)
     key = tmp_path / "approval.key"
     key.write_bytes(b"synthetic-test-key-not-real-secret-0123456789")
+    root.chmod(0o700)
+    key.chmod(0o600)
     monkeypatch.setenv("QUANTFLOW_IMPORT_APPROVAL_DIR", str(root))
     monkeypatch.setenv("QUANTFLOW_IMPORT_APPROVAL_KEY_FILE", str(key))
     payload = {
@@ -44,6 +46,7 @@ def signed_receipt(tmp_path, monkeypatch, digest, *, changes=None, sign=True):
     signature = hmac.new(key.read_bytes(), canonical, hashlib.sha256).hexdigest()
     receipt = root / (digest + ".approval.json")
     receipt.write_text(json.dumps(payload | {"signature": signature if sign else "0" * 64}))
+    receipt.chmod(0o600)
     return receipt
 
 
