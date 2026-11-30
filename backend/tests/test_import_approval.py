@@ -47,25 +47,33 @@ def signed_receipt(tmp_path, monkeypatch, digest, *, changes=None, sign=True):
     return receipt
 
 
+def raw(batch):
+    return json.dumps(batch.model_dump(mode="json")).encode()
+
+
 def test_missing_approval_denies_before_database_mutation(monkeypatch):
     monkeypatch.delenv("QUANTFLOW_IMPORT_APPROVAL_DIR", raising=False)
     monkeypatch.delenv("QUANTFLOW_IMPORT_APPROVAL_KEY_FILE", raising=False)
     engine = create_engine("sqlite+pysqlite:///:memory:")
     initialize_schema(engine)
+    batch = sample()
+    blob = raw(batch)
     with pytest.raises(ValueError, match="IMPORT_APPROVAL_MISSING_CONFIGURATION"):
-        import_batch(engine, sample(), digest="a" * 64)
+        import_batch(engine, batch, digest=hashlib.sha256(blob).hexdigest(), raw_bytes=blob)
     with Session(engine) as s:
         assert s.scalar(select(func.count()).select_from(ImportBatch)) == 0
         assert s.scalar(select(func.count()).select_from(StoredBar)) == 0
 
 
 def test_valid_synthetic_receipt_and_idempotent_replay(tmp_path, monkeypatch):
-    digest = "b" * 64
+    batch = sample()
+    blob = raw(batch)
+    digest = hashlib.sha256(blob).hexdigest()
     signed_receipt(tmp_path, monkeypatch, digest)
     engine = create_engine("sqlite+pysqlite:///:memory:")
     initialize_schema(engine)
-    assert import_batch(engine, sample(), digest=digest)["inserted"] == 1
-    assert import_batch(engine, sample(), digest=digest)["already_imported"]
+    assert import_batch(engine, batch, digest=digest, raw_bytes=blob)["inserted"] == 1
+    assert import_batch(engine, batch, digest=digest, raw_bytes=blob)["already_imported"]
 
 
 @pytest.mark.parametrize("changes", [
@@ -101,15 +109,16 @@ def test_receipt_absent_and_digest_malformed(tmp_path, monkeypatch):
 
 
 def test_approval_revocation_blocks_duplicate_replay(tmp_path, monkeypatch):
-    digest = "1" * 64
+    batch = sample()
+    blob = raw(batch)
+    digest = hashlib.sha256(blob).hexdigest()
     receipt = signed_receipt(tmp_path, monkeypatch, digest)
     engine = create_engine("sqlite+pysqlite:///:memory:")
     initialize_schema(engine)
-    batch = sample()
-    assert import_batch(engine, batch, digest=digest)["inserted"] == 1
+    assert import_batch(engine, batch, digest=digest, raw_bytes=blob)["inserted"] == 1
     receipt.unlink()
     with pytest.raises(ValueError, match="IMPORT_APPROVAL_MISSING_RECEIPT"):
-        import_batch(engine, batch, digest=digest)
+        import_batch(engine, batch, digest=digest, raw_bytes=blob)
 
 
 def test_operator_file_path_denies_without_approval(tmp_path, monkeypatch):
@@ -125,3 +134,18 @@ def test_operator_file_path_denies_without_approval(tmp_path, monkeypatch):
         ingest_file(engine, file, source_id="demo", broker_label="Synthetic")
     with Session(engine) as s:
         assert s.scalar(select(func.count()).select_from(ImportBatch)) == 0
+
+
+def test_approved_digest_cannot_authorize_different_batch(tmp_path, monkeypatch):
+    batch = sample()
+    blob = raw(batch)
+    digest = hashlib.sha256(blob).hexdigest()
+    signed_receipt(tmp_path, monkeypatch, digest)
+    different = sample()
+    different.records[0].close = 1.16
+    engine = create_engine("sqlite+pysqlite:///:memory:")
+    initialize_schema(engine)
+    with pytest.raises(ValueError, match="IMPORT_BATCH_CONTENT_MISMATCH"):
+        import_batch(engine, different, digest=digest, raw_bytes=blob)
+    with pytest.raises(ValueError, match="IMPORT_DIGEST_NOT_BOUND_TO_BATCH"):
+        import_batch(engine, different, digest=digest, raw_bytes=raw(different))
