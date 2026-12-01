@@ -20,6 +20,14 @@
 - [Technical, Strategy & Risk](TECHNICAL_STRATEGY_RISK.md) — SMC/ICT proxies, regime observations, hypothetical dynamic SL/TP, risk.
 - [Engineering & Testing Plan](ENGINEERING_TESTING_PLAN.md) — architecture, tests, nonfunctional requirements.
 
+## Phase 2 research increments
+
+- [Phase 2.1 — Technical Baselines](PHASE_2_1_TECHNICAL_BASELINES.md) — closed-bar pivots, ATR and structure proxies.
+- [Phase 2.2 — Multi-Timeframe Replay](PHASE_2_2_MULTI_TIMEFRAME_REPLAY.md) — as-of M5/M15/H1/H4 research, no lookahead.
+- [Phase 2.3 — Synthetic ML Preparation](PHASE_2_3_ML_PREPARATION.md) — closed-bar features, chronological splits and baseline reference only.
+- [Phase 2.4 — Dataset Quality](PHASE_2_4_DATASET_QUALITY.md) — fail-closed quality fingerprints and provenance flags.
+- [Phase 2.5 — Provenance Review & Offline Readiness](PHASE_2_5_PROVENANCE_READINESS.md) — **draft PR**, metadata-only evidence and split review, always unapproved.
+
 ## Phase 1 implementation and API
 
 - [Phase 1.11 local acceptance](PHASE_1_11_LOCAL_DATA_ACCEPTANCE.md) — offline batch/sidecar reconciliation, unresolved broker UTC evidence, exact holiday gap review; **never auto-approves import**.
