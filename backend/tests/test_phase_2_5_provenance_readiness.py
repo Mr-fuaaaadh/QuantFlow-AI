@@ -233,3 +233,22 @@ def test_tampered_quality_and_missing_provenance_never_bypass_gate():
     assert "QUALITY_RIGHTS_UNVERIFIED" in result.findings
     assert result.status == "BLOCKED"
     assert not result.accepted_for_research
+
+
+def test_split_windows_need_observed_closed_bars():
+    bars, p, plan, claims = fixture()
+    result = review_training_readiness(
+        bars, p, as_of_utc=AS_OF, claims=claims,
+        split_plan=replace(plan, validation_start_utc=T0 + timedelta(minutes=28)),
+    )
+    assert "SPLIT_INSUFFICIENT_OBSERVATIONS" in result.findings
+    assert result.status == "BLOCKED"
+
+
+def test_claimed_non_demo_source_is_rejected():
+    bars, _, plan, claims = fixture()
+    with pytest.raises(ValueError, match="mt5-demo"):
+        review_training_readiness(
+            bars, prov(source="unapproved-feed"), as_of_utc=AS_OF,
+            claims=claims, split_plan=plan,
+        )
