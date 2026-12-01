@@ -119,6 +119,8 @@ def _split_findings(
     dataset_sha256: str,
     first_close: datetime | None,
     last_close: datetime | None,
+    bars: Sequence[Bar],
+    step: timedelta,
 ) -> set[str]:
     if plan is None:
         return {"SPLIT_PLAN_MISSING"}
@@ -145,6 +147,13 @@ def _split_findings(
         issues.add("SPLIT_EMBARGO_VIOLATION")
     if first_close is None or last_close is None or times[0] < first_close or times[-1] > last_close:
         issues.add("SPLIT_OUTSIDE_OBSERVED_CLOSES")
+    # Two observations per window is only a structural check, not ML sufficiency.
+    ranges = ((times[0], times[1]), (times[2], times[3]), (times[4], times[5]))
+    if any(
+        sum(start <= bar.time_utc + step <= end for bar in bars) < 2
+        for start, end in ranges
+    ):
+        issues.add("SPLIT_INSUFFICIENT_OBSERVATIONS")
     return issues
 
 
@@ -223,6 +232,8 @@ def review_training_readiness(
         dataset_sha256=quality.fingerprint_sha256,
         first_close=first_close,
         last_close=last_close,
+        bars=bars,
+        step=step,
     ))
     return EvidenceReview(
         dataset_sha256=quality.fingerprint_sha256,
