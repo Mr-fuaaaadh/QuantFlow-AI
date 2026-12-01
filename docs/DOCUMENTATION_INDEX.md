@@ -27,7 +27,8 @@
 - [Phase 2.3 — Synthetic ML Preparation](PHASE_2_3_ML_PREPARATION.md) — closed-bar features, chronological splits and baseline reference only.
 - [Phase 2.4 — Dataset Quality](PHASE_2_4_DATASET_QUALITY.md) — fail-closed quality fingerprints and provenance flags.
 - [Phase 2.5 — Provenance Review & Offline Readiness](PHASE_2_5_PROVENANCE_READINESS.md) — merged metadata-only evidence and split review; always unapproved.
-- [Phase 2.6 — Cross-Feed M5 Candle Alignment Audit](PHASE_2_6_CANDLE_ALIGNMENT_AUDIT.md) — **draft PR**, read-only MT5/reference timestamp hypotheses, unmatched candles and OHLC difference review; never confirms UTC or authorizes imports/training.
+- [Phase 2.6 — Cross-Feed M5 Candle Alignment Audit](PHASE_2_6_CANDLE_ALIGNMENT_AUDIT.md) — merged read-only MT5/reference timestamp hypotheses; does not verify UTC or approve imports/training.
+- [Phase 2.7 — Real Evidence Review (Read-Only)](PHASE_2_7_REAL_EVIDENCE_REVIEW.md) — **draft PR**, redacted offline blocker checklist for three known candidate gaps; no source verification or approvals.
 
 ## Phase 1 implementation and API
 
