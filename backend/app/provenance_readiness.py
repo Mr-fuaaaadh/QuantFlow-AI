@@ -161,6 +161,8 @@ def review_training_readiness(
     Corroborated is only an input CLAIM, not independently established truth.
     A gap receipt must match the exact observed boundary and dataset fingerprint.
     """
+    if provenance.source != "mt5-demo":
+        raise ValueError("only mt5-demo source is supported")
     quality = inspect_dataset(bars, provenance, as_of_utc=as_of_utc)
     step = timedelta(minutes=MINUTES[provenance.timeframe])
     gaps = tuple(
